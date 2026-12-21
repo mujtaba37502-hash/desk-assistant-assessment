@@ -1,0 +1,4 @@
+SYNTHETIC COMPANY POLICY — EXTERNAL MEETINGS
+Version: 1.0 | Effective: 2030-01-01 | Status: Superseded
+Owner: user_a
+External client meetings may be 60 minutes by default. Obtain approval before creating a calendar event. This version is retained for history and is not current.

@@ -1,0 +1,13 @@
+AXIS CYBER TECHNOLOGIES | AI ENGINEERING CHALLENGE
+
+1. Read 01_Assessment_Brief.pdf in full.
+2. Use the fictional files in sample_data/ to seed your app and design tests.
+3. Use the templates/ files if helpful; extend them as needed.
+4. Submit your own source repository, research, evaluation and demo to your hiring contact.
+
+Sample data notes:
+- seed_data.json contains two users, contacts (including ambiguous names), and calendar conflicts. For reproducible date tests, use its reference_now and timezone, or document a consistent replacement.
+- policies/ contains current and superseded synthetic policy versions, a private user-B document and a document with untrusted text. Import with the specified owner; do not expose all documents to both users.
+- business_card.png is a fictional image fixture for the advanced extraction feature. No phone number is provided intentionally.
+
+The samples are inputs, not a prescribed architecture. The package contains no starter implementation or private interviewer materials.

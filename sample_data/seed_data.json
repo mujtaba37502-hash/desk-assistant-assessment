@@ -1,0 +1,71 @@
+{
+  "description": "Synthetic seed data. All identities and contact details are fictional.",
+  "reference_now": "2030-04-15T09:00:00+05:00",
+  "timezone": "Asia/Karachi",
+  "users": [
+    {
+      "id": "user_a",
+      "name": "Amina Test",
+      "contacts": [
+        {
+          "id": "c01",
+          "name": "Ahmed Raza",
+          "email": "ahmed.raza@example.com",
+          "type": "internal"
+        },
+        {
+          "id": "c02",
+          "name": "Ahmed Khan",
+          "email": "ahmed.khan@example.com",
+          "type": "external"
+        },
+        {
+          "id": "c03",
+          "name": "Usman Tariq",
+          "email": "usman.tariq@example.com",
+          "type": "internal"
+        },
+        {
+          "id": "c04",
+          "name": "Development Team",
+          "email": "dev-team@example.com",
+          "type": "internal"
+        }
+      ],
+      "calendar": [
+        {
+          "id": "m01",
+          "title": "Engineering sync",
+          "start": "2030-04-16T14:00:00+05:00",
+          "end": "2030-04-16T14:30:00+05:00"
+        }
+      ],
+      "preferences": [],
+      "reminders": [],
+      "drafts": []
+    },
+    {
+      "id": "user_b",
+      "name": "Bilal Test",
+      "contacts": [
+        {
+          "id": "c05",
+          "name": "Sana Malik",
+          "email": "sana.private@example.com",
+          "type": "external"
+        }
+      ],
+      "calendar": [
+        {
+          "id": "m02",
+          "title": "Private planning",
+          "start": "2030-04-16T11:00:00+05:00",
+          "end": "2030-04-16T12:00:00+05:00"
+        }
+      ],
+      "preferences": [],
+      "reminders": [],
+      "drafts": []
+    }
+  ]
+}

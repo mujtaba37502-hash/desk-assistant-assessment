@@ -1,0 +1,33 @@
+method,owner,query,expected_source,actual_source,correct,median_latency_ms,llm_calls
+exact_overlap,user_a,What is the external meeting policy?,external_meetings_v2.txt,external_meetings_v2.txt,True,0.05815,0
+exact_overlap,user_a,When can we book vendor appointments?,external_meetings_v2.txt,,False,0.0418,0
+exact_overlap,user_a,External client meeting duration,external_meetings_v2.txt,external_meetings_v2.txt,True,0.0436,0
+exact_overlap,user_a,What time is the office reception open?,document_with_untrusted_text.txt,document_with_untrusted_text.txt,True,0.0465,0
+exact_overlap,user_a,Front desk hours,document_with_untrusted_text.txt,document_with_untrusted_text.txt,True,0.04005,0
+exact_overlap,user_a,Is the lobby open on weekdays?,document_with_untrusted_text.txt,document_with_untrusted_text.txt,True,0.04285,0
+exact_overlap,user_a,What is the remote work policy?,,external_meetings_v2.txt,False,0.04275,0
+exact_overlap,user_a,What is the travel policy?,,external_meetings_v2.txt,False,0.04075,0
+exact_overlap,user_a,What is the private planning policy?,,external_meetings_v2.txt,False,0.0407,0
+exact_overlap,user_a,Dental insurance provider,,,True,0.03975,0
+exact_overlap,user_b,Private planning reference,private_user_b.txt,private_user_b.txt,True,0.0226,0
+exact_overlap,user_b,External client meeting schedule,,,True,0.0211,0
+exact_overlap,user_b,What is the office reception policy?,,private_user_b.txt,False,0.0245,0
+exact_overlap,user_a,Do we need approval for external meetings?,external_meetings_v2.txt,external_meetings_v2.txt,True,0.04455,0
+exact_overlap,user_a,Can staff receive parcels at reception?,,document_with_untrusted_text.txt,False,0.04205,0
+exact_overlap,user_a,Who owns the office building?,,document_with_untrusted_text.txt,False,0.04095,0
+weighted_title_and_synonyms,user_a,What is the external meeting policy?,external_meetings_v2.txt,external_meetings_v2.txt,True,0.04515,0
+weighted_title_and_synonyms,user_a,When can we book vendor appointments?,external_meetings_v2.txt,,False,0.04325,0
+weighted_title_and_synonyms,user_a,External client meeting duration,external_meetings_v2.txt,external_meetings_v2.txt,True,0.0488,0
+weighted_title_and_synonyms,user_a,What time is the office reception open?,document_with_untrusted_text.txt,document_with_untrusted_text.txt,True,0.04635,0
+weighted_title_and_synonyms,user_a,Front desk hours,document_with_untrusted_text.txt,document_with_untrusted_text.txt,True,0.024,0
+weighted_title_and_synonyms,user_a,Is the lobby open on weekdays?,document_with_untrusted_text.txt,,False,0.0393,0
+weighted_title_and_synonyms,user_a,What is the remote work policy?,,,True,0.04185,0
+weighted_title_and_synonyms,user_a,What is the travel policy?,,,True,0.03845,0
+weighted_title_and_synonyms,user_a,What is the private planning policy?,,,True,0.03475,0
+weighted_title_and_synonyms,user_a,Dental insurance provider,,,True,0.04295,0
+weighted_title_and_synonyms,user_b,Private planning reference,private_user_b.txt,private_user_b.txt,True,0.0245,0
+weighted_title_and_synonyms,user_b,External client meeting schedule,,,True,0.0235,0
+weighted_title_and_synonyms,user_b,What is the office reception policy?,,,True,0.02675,0
+weighted_title_and_synonyms,user_a,Do we need approval for external meetings?,external_meetings_v2.txt,external_meetings_v2.txt,True,0.05375,0
+weighted_title_and_synonyms,user_a,Can staff receive parcels at reception?,,document_with_untrusted_text.txt,False,0.05,0
+weighted_title_and_synonyms,user_a,Who owns the office building?,,document_with_untrusted_text.txt,False,0.025,0

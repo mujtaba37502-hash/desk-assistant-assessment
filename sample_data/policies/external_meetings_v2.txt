@@ -1,0 +1,4 @@
+SYNTHETIC COMPANY POLICY — EXTERNAL MEETINGS
+Version: 2.0 | Effective: 2030-04-01 | Status: Active
+Owner: user_a
+External meetings default to 30 minutes and must start between 10:00 and 16:00 local time on weekdays. Check availability before proposing a time. Obtain explicit approval before booking. Draft follow-up emails for review; do not send automatically.

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desk Assistant</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark" aria-hidden="true">D</span><span>Desk Assistant</span></div>
+    <div class="account" id="account" hidden><span id="account-name"></span><button id="logout" class="quiet">Sign out</button></div>
+  </header>
+
+  <main class="login-wrap" id="login-view" hidden>
+    <form class="login card" id="login-form">
+      <h1>Sign in to your workspace</h1>
+      <p>Use the demo code printed in the terminal when you started the app.</p>
+      <label for="user-id">Demo account</label>
+      <select id="user-id" name="user_id">
+        <option value="user_a">Amina Test</option>
+        <option value="user_b">Bilal Test</option>
+      </select>
+      <label for="code">Demo code</label>
+      <input id="code" name="code" type="password" autocomplete="off" required>
+      <button class="primary">Sign in</button>
+      <p class="error" id="login-error" role="alert"></p>
+    </form>
+  </main>
+
+  <main class="workspace" id="workspace" hidden>
+    <section class="chat card" aria-label="Conversation">
+      <header class="panel-head"><h1>Conversation</h1><p id="demo-clock"></p></header>
+      <div class="thread" id="thread" aria-live="polite"></div>
+      <section class="proposal" id="proposal" aria-label="Booking approval" hidden>
+        <div><strong id="proposal-title"></strong><p id="proposal-detail"></p></div>
+        <button id="proposal-action" class="primary"></button>
+      </section>
+      <form id="chat-form" class="composer">
+        <label class="sr-only" for="message">Message</label>
+        <textarea id="message" placeholder="Ask to schedule a meeting…" rows="2" maxlength="2000" required></textarea>
+        <button class="primary" id="send">Send</button>
+      </form>
+      <p class="error action-error" id="action-error" role="alert"></p>
+    </section>
+
+    <aside class="sidebar" aria-label="Saved records and demo controls">
+      <section class="card record-card">
+        <header class="panel-head"><h2>Saved records</h2></header>
+        <details open><summary>Calendar <span id="meeting-count"></span></summary><div id="meetings" class="records"></div></details>
+        <details><summary>Reminders <span id="reminder-count"></span></summary><div id="reminders" class="records"></div></details>
+        <details><summary>Email drafts <span id="draft-count"></span></summary><div id="drafts" class="records"></div></details>
+        <details><summary>Contacts <span id="contact-count"></span></summary><div id="contacts" class="records"></div></details>
+        <details><summary>Preferences</summary><div id="preferences" class="records"></div></details>
+      </section>
+      <section class="card demo-panel">
+        <h2>Failure simulation</h2>
+        <p id="simulation-status">Make the next reminder fail once so you can test the retry.</p>
+        <button id="simulate" class="quiet">Fail next reminder</button>
+      </section>
+    </aside>
+  </main>
+  <noscript>Enable JavaScript to use Desk Assistant.</noscript>
+</body>
+</html>

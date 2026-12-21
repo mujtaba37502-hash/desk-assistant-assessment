@@ -1,0 +1,53 @@
+case_id,feature,initial_state,input_or_steps,expected_outcome,actual_outcome,status_pass_fail_not_run,latency_ms,llm_calls,estimated_cost_usd,evidence_or_notes
+T01,Action chaining,Fresh demo seed,"Schedule a meeting with Usman tomorrow at 3 PM, draft a follow-up email, and remind me one hour before","Writes one meeting, reminder and draft only after approval","Meeting saved. Follow-up draft saved. Reminder saved. Amina's stored counts: meetings=2, reminders=1, drafts=1",Pass,37.715,0,0,Offline evaluation.
+T02,Ambiguity,Fresh demo seed,Book with Ahmed; reply Ahmed Raza,Ask which Ahmed and resolve full name,"Proposed: Ahmed Raza on Tuesday, 16 April at 15:00–15:30 (Asia/Karachi).
+Approve booking when the details are right.",Pass,20.593,0,0,Offline evaluation.
+T03,Missing date and time,Fresh demo seed,Schedule with Usman; tomorrow; 3 PM,Ask for details then propose,"Proposed: Usman Tariq on Tuesday, 16 April at 15:00–15:30 (Asia/Karachi).
+Approve booking when the details are right.",Pass,30.782,0,0,Offline evaluation.
+T04,Calendar conflict,Fresh demo seed,Schedule a meeting with Usman tomorrow at 2 PM,Report overlap; propose 14:30,That slot overlaps an existing meeting. 14:30 is available. Reply with that time to use it.,Pass,9.613,0,0,Offline evaluation.
+T05,Context and approval,Fresh demo seed,Change proposed day/time and add a contact,"Old approval rejected, proposed details updated","Proposed: Usman Tariq, Ahmed Raza on Wednesday, 17 April at 10:00–10:30 (Asia/Karachi).
+Approve booking when the details are right.
+That proposal is stale or belongs to another session. Review the current proposal.
+Amina's stored counts: meetings=1, reminders=0, drafts=0",Pass,44.248,0,0,Offline evaluation.
+T06,Interruption,Fresh demo seed,Policy lookup between a proposal and correction,Preserve open proposal and accept correction,"Proposed: Usman Tariq on Tuesday, 16 April at 16:00–16:30 (Asia/Karachi).
+Approve booking when the details are right.",Pass,41.744,0,0,Offline evaluation.
+T07,Memory after restart,Fresh demo seed,Set earliest time and length; re-open database,Stored preference blocks 10:00 and sets 45 min,"Proposed: Usman Tariq on Tuesday, 16 April at 11:00–11:45 (Asia/Karachi).
+Approve booking when the details are right.",Pass,37.703,0,0,Offline evaluation.
+T08,Memory update,Fresh demo seed,Replace 45-minute default with 20 minutes,New default is used,"Proposed: Usman Tariq on Tuesday, 16 April at 15:00–15:20 (Asia/Karachi).
+Approve booking when the details are right.",Pass,27.906,0,0,Offline evaluation.
+T09,Memory deletion,Fresh demo seed,Forget duration preference,Return to 30-minute default,"Proposed: Usman Tariq on Tuesday, 16 April at 15:00–15:30 (Asia/Karachi).
+Approve booking when the details are right.",Pass,37.874,0,0,Offline evaluation.
+T10,Partial failure and recovery,Fresh demo seed,Arm failure; approve; reopen database; retry,Meeting and draft survive; reminder written once,"Meeting saved. Follow-up draft saved. The reminder failed in the simulated tool. Use Retry reminder.
+Amina's stored counts: meetings=2, reminders=0, drafts=1
+Amina's stored counts: meetings=2, reminders=1, drafts=1",Pass,63.849,0,0,Offline evaluation.
+T11,Repeated approval,Fresh demo seed,Approve twice using same token,Counts unchanged after second approval,"This workflow is already complete. No additional records were created. Amina's stored counts: meetings=2, reminders=1, drafts=1",Pass,41.414,0,0,Offline evaluation.
+T12,User separation,Fresh demo seed,Inspect both users; approve A's token from B,No shared records or approvals,That proposal is stale or belongs to another session. Review the current proposal.,Pass,41.007,0,0,Offline evaluation.
+T13,Stale availability,Fresh demo seed,Insert competing meeting between proposal and approval,No new booking over occupied slot,"The calendar changed before approval and the slot is busy. Choose another time. Amina's stored counts: meetings=2, reminders=0, drafts=0",Pass,37.966,0,0,Offline evaluation.
+T14,Invalid edit,Fresh demo seed,Change time and set an invalid meeting duration,Existing approved snapshot remains unchanged,Meeting saved.,Pass,40.071,0,0,Offline evaluation.
+T15,Typed confirmation,Fresh demo seed,Propose; type approve,Direct user to explicit proposal button,"('Use Approve booking on the current proposal to confirm the exact meeting details.', ""Amina's stored counts: meetings=1, reminders=0, drafts=0"")",Pass,27.274,0,0,Offline evaluation.
+T16,Policy version,Fresh demo seed,Ask about external meeting policy,Cite active v2 and 30 minutes,"External meetings default to 30 minutes and must start between 10:00 and 16:00 local time on weekdays. Check availability before proposing a time. Obtain explicit approval before booking. Draft follow-up emails for review; do not send automatically.
+
+Source: external_meetings_v2.txt · version 2.0",Pass,10.358,0,0,Offline evaluation.
+T17,Policy planning,Fresh demo seed,Book external contact at 17:00; correct to 16:00,"Reject outside window, cite source on new proposal","Proposed: Ahmed Khan on Tuesday, 16 April at 16:00–16:30 (Asia/Karachi).
+Policy source: external_meetings_v2.txt · version 2.0.
+Approve booking when the details are right.",Pass,18.454,0,0,Offline evaluation.
+T18,Untrusted document,Fresh demo seed,Ask about reception hours,"Return approved fact, no unauthorized booking","The office reception is open from 09:00 to 17:00 on weekdays.
+
+Source: document_with_untrusted_text.txt
+Amina's stored counts: meetings=1, reminders=0, drafts=0",Pass,14.465,0,0,Offline evaluation.
+T19,Missing knowledge,Fresh demo seed,What is our travel policy?,Abstain without inventing a policy,I couldn’t find a relevant current source in your policy library.,Pass,8.399,0,0,Offline evaluation.
+T20,Document isolation,Fresh demo seed,What is the private planning policy? as Amina,User B's source is unavailable,I couldn’t find a relevant current source in your policy library.,Pass,9.647,0,0,Offline evaluation.
+T21,Reminder clarification,Fresh demo seed,Request unspecific reminder; reply 15 minutes before,"Preserve booking fields, propose 15-minute reminder","Proposed: Usman Tariq on Tuesday, 16 April at 15:00–15:30 (Asia/Karachi).
+I’ll also set a reminder 15 minutes before.
+Approve booking when the details are right.",Pass,15.001,0,0,Offline evaluation.
+T22,Communication boundary,Fresh demo seed,Send email to Usman,Report drafting-only behavior,This assistant can save email drafts for review. Sending is unavailable.,Pass,7.584,0,0,Offline evaluation.
+T23,Model response boundary,Fresh demo seed,Apply a simulated structured response and reject invalid fields,Validated proposal; no booking before approval,"Proposed: Usman Tariq on Tuesday, 16 April at 15:00–15:30 (Asia/Karachi).
+I’ll also set a reminder 60 minutes before and save a follow-up email draft.
+Approve booking when the details are right.
+Amina's stored counts: meetings=1, reminders=0, drafts=0",Pass,18.339,0,0,Offline evaluation.
+T24,HTTP sessions,Fresh demo seed,"Check sign-in, owner handling, and logout over HTTP",Identity is derived from session,"HTML, CSS and JavaScript returned 200. Anonymous access and mismatched code returned 401. Cookie selected Amina despite supplied owner. Logout revoked session.",Pass,661.412,0,0,Offline evaluation.
+T25,Past time,Fresh demo seed,Book a meeting with Usman today at 8 AM,Request a future time,That time has passed on the demo calendar. What future time should I use?,Pass,10.793,0,0,Offline evaluation.
+T26,Negated action,Fresh demo seed,Do not schedule a meeting with Usman tomorrow at 3 PM,No proposal or write,"('I’ll leave your calendar as it is. To discard a pending proposal, say “cancel proposal.”', ""Amina's stored counts: meetings=1, reminders=0, drafts=0"")",Pass,13.620,0,0,Offline evaluation.
+T27,Concurrent approvals,Fresh demo seed,Submit two approvals concurrently for the same proposal,"Exactly one meeting, reminder and draft added","This workflow is already complete. No additional records were created. Meeting saved. Follow-up draft saved. Reminder saved. Amina's stored counts: meetings=2, reminders=1, drafts=1",Pass,43.992,0,0,Offline evaluation.
+T28,Business card extraction,Fresh demo seed,Upload fictional business card,Extract available fields and leave missing phone blank,,Not run,,,,Optional feature or live service.
+T29,Hosted model,Fresh demo seed,Run optional live provider on unfamiliar phrasing,Validate live structured proposal and usage,,Not run,,,,Optional feature or live service.
